@@ -1,6 +1,6 @@
 # Next.js + Cloudflare Worker Time API Demo
 
-This is a minimal Next.js app that shows a counter and fetches the current server time from a Cloudflare Worker via a Next.js API route. It’s set up so you can run everything locally and deploy via GitHub Actions.
+This is a minimal Next.js app that shows a counter and fetches the current server time from a Cloudflare Worker via a Next.js API route. It’s set up so you can run everything locally and deploy by pushing to `main`.
 
 - Live demo (if configured): https://next-js-app-test-six.vercel.app/
 
@@ -9,7 +9,7 @@ This is a minimal Next.js app that shows a counter and fetches the current serve
 - Simple UI with a counter and “Show Time” button
 - API route proxy at `app/api/time/route.js` that calls the Worker
 - Cloudflare Worker that returns `{ time: "<ISO string>" }` with CORS headers
-- CI/CD: Vercel deploy for the app and Wrangler deploy for the Worker
+- Automatic deploys: Vercel's GitHub connection for the app, a GitHub Actions workflow for the Worker
 
 ## Getting Started
 1. Install Node.js 22.19 or newer.
@@ -38,17 +38,8 @@ This is a minimal Next.js app that shows a counter and fetches the current serve
 - The Worker (`cloudflare-worker/src/index.js`) returns `{ time: "..." }` and sets permissive CORS headers.
 
 ## Deploy: Next.js to Vercel
-- Workflow file: `.github/workflows/deploy.yml`
-- Triggers: push to `main`, manual run (`workflow_dispatch`)
-- Summary of steps:
-  - Checkout, setup Node, install deps
-  - `vercel pull` → `vercel build` → `vercel deploy --prebuilt --prod`
-  - Writes a summary including the deployment URL
-
-Required GitHub Secrets:
-- `VERCEL_TOKEN`
-- `VERCEL_ORG_ID`
-- `VERCEL_PROJECT_ID`
+The Vercel project is connected to this repository, so Vercel builds and deploys every push to `main`. It needs no
+GitHub Actions workflow and no GitHub secrets.
 
 Environment variables in Vercel:
 - Set `WORKER_URL` (or `NEXT_PUBLIC_WORKER_URL`) to your Worker’s production URL.
