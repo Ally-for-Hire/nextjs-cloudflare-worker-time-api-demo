@@ -12,7 +12,7 @@ This is a minimal Next.js app that shows a counter and fetches the current serve
 - CI/CD: Vercel deploy for the app and Wrangler deploy for the Worker
 
 ## Getting Started
-1. Install Node.js 18.17+ or 20+.
+1. Install Node.js 22.19 or newer.
 2. Install dependencies:
    ```bash
    npm install

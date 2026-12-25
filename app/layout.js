@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Hello App",
-  description: "Simple Next.js app with a Hello button.",
+  title: "Time API Demo",
+  description: "A Next.js app that gets the time from a Cloudflare Worker.",
 };
 
 export default function RootLayout({ children }) {
